@@ -12,6 +12,7 @@ public class VideoRecord {
     @Id
     private String id;
 
+    private String ownerUsername;
     private String fileProvider;
     private LocalDate recordDate;
     private String companyName;
@@ -29,6 +30,16 @@ public class VideoRecord {
      * @param id ідентифікатор об’єкта
      */
     public void setId(String id) { this.id = id; }
+    /**
+     * Повертає логін користувача, який створив запис.
+     * @return результат роботи методу (String)
+     */
+    public String getOwnerUsername() { return ownerUsername; }
+    /**
+     * Встановлює логін користувача, який створив запис.
+     * @param ownerUsername логін власника запису
+     */
+    public void setOwnerUsername(String ownerUsername) { this.ownerUsername = ownerUsername; }
     /**
      * Повертає сведения о том, кто передал файлы.
      * @return результат роботи методу (String)

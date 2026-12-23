@@ -34,12 +34,12 @@ public class VideoRecordController {
     private final WorkAreaRepository workAreas;
 
     /**
-     * Створює контролер відеоархіву і отримує сервіс роботи з записями, сервіс фізичного зберігання і сервіс chunk-завантаження.
-     * @param service параметр методу
-     * @param storage параметр методу
-     * @param chunkUploadService параметр методу
-     * @param users параметр методу
-     * @param workAreas параметр методу
+     * РЎС‚РІРѕСЂСЋС” РєРѕРЅС‚СЂРѕР»РµСЂ РІС–РґРµРѕР°СЂС…С–РІСѓ С– РѕС‚СЂРёРјСѓС” СЃРµСЂРІС–СЃ СЂРѕР±РѕС‚Рё Р· Р·Р°РїРёСЃСЏРјРё, СЃРµСЂРІС–СЃ С„С–Р·РёС‡РЅРѕРіРѕ Р·Р±РµСЂС–РіР°РЅРЅСЏ С– СЃРµСЂРІС–СЃ chunk-Р·Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ.
+     * @param service РїР°СЂР°РјРµС‚СЂ РјРµС‚РѕРґСѓ
+     * @param storage РїР°СЂР°РјРµС‚СЂ РјРµС‚РѕРґСѓ
+     * @param chunkUploadService РїР°СЂР°РјРµС‚СЂ РјРµС‚РѕРґСѓ
+     * @param users РїР°СЂР°РјРµС‚СЂ РјРµС‚РѕРґСѓ
+     * @param workAreas РїР°СЂР°РјРµС‚СЂ РјРµС‚РѕРґСѓ
      */
     public VideoRecordController(VideoRecordService service,
                                  VideoStorageService storage,
@@ -54,13 +54,14 @@ public class VideoRecordController {
     }
 
     /**
-     * Обрабатывает поиск записей за відправником файлів, назвою фірми, заголовку і датою. Результаты і введённые фильтры передаются у шаблон `records`.
-     * @param provider фільтр за відправником файлів
-     * @param company фільтр за назвою фірми
-     * @param title фільтр за назвою запису
-     * @param date фільтр за датою
-     * @param model Model для передачи даних у Thymeleaf-шаблон
-     * @return результат роботи методу (String)
+     * РћР±СЂР°Р±Р°С‚С‹РІР°РµС‚ РїРѕРёСЃРє Р·Р°РїРёСЃРµР№ Р·Р° РІС–РґРїСЂР°РІРЅРёРєРѕРј С„Р°Р№Р»С–РІ, РЅР°Р·РІРѕСЋ С„С–СЂРјРё, Р·Р°РіРѕР»РѕРІРєСѓ С– РґР°С‚РѕСЋ. Р РµР·СѓР»СЊС‚Р°С‚С‹ С– РІРІРµРґС‘РЅРЅС‹Рµ С„РёР»СЊС‚СЂС‹ РїРµСЂРµРґР°СЋС‚СЃСЏ Сѓ С€Р°Р±Р»РѕРЅ `records`.
+     * @param provider С„С–Р»СЊС‚СЂ Р·Р° РІС–РґРїСЂР°РІРЅРёРєРѕРј С„Р°Р№Р»С–РІ
+     * @param company С„С–Р»СЊС‚СЂ Р·Р° РЅР°Р·РІРѕСЋ С„С–СЂРјРё
+     * @param title С„С–Р»СЊС‚СЂ Р·Р° РЅР°Р·РІРѕСЋ Р·Р°РїРёСЃСѓ
+     * @param date С„С–Р»СЊС‚СЂ Р·Р° РґР°С‚РѕСЋ
+     * @param authentication РґР°РЅС– РїРѕС‚РѕС‡РЅРѕС— Р°РІС‚РµРЅС‚РёС„С–РєР°С†С–С—
+     * @param model Model РґР»СЏ РїРµСЂРµРґР°С‡Рё РґР°РЅРёС… Сѓ Thymeleaf-С€Р°Р±Р»РѕРЅ
+     * @return СЂРµР·СѓР»СЊС‚Р°С‚ СЂРѕР±РѕС‚Рё РјРµС‚РѕРґСѓ (String)
      */
     @GetMapping
     public String records(
@@ -68,8 +69,9 @@ public class VideoRecordController {
             @RequestParam(required = false) String company,
             @RequestParam(required = false) String title,
             @RequestParam(required = false) LocalDate date,
+            Authentication authentication,
             Model model) {
-        model.addAttribute("records", service.search(provider, company, title, date));
+        model.addAttribute("records", service.search(provider, company, title, date, authentication));
         model.addAttribute("provider", provider);
         model.addAttribute("company", company);
         model.addAttribute("title", title);
@@ -78,9 +80,9 @@ public class VideoRecordController {
     }
 
     /**
-     * Виконує операцію `GetMapping` у рамках класу `VideoRecordController`.
-     * @param model Model для передачи даних у Thymeleaf-шаблон
-     * @return результат роботи методу (@)
+     * Р’РёРєРѕРЅСѓС” РѕРїРµСЂР°С†С–СЋ `GetMapping` Сѓ СЂР°РјРєР°С… РєР»Р°СЃСѓ `VideoRecordController`.
+     * @param model Model РґР»СЏ РїРµСЂРµРґР°С‡Рё РґР°РЅРёС… Сѓ Thymeleaf-С€Р°Р±Р»РѕРЅ
+     * @return СЂРµР·СѓР»СЊС‚Р°С‚ СЂРѕР±РѕС‚Рё РјРµС‚РѕРґСѓ (@)
      */
     @GetMapping("/new")
     public String newRecord(Model model) {
@@ -91,37 +93,41 @@ public class VideoRecordController {
     }
 
     /**
-     * Принимает заполненную VideoRecord із HTML-формы і зберігає её через VideoRecordService.
-     * @param record об’єкт VideoRecord для сохранения
-     * @return результат роботи методу (String)
+     * РџСЂРёРЅРёРјР°РµС‚ Р·Р°РїРѕР»РЅРµРЅРЅСѓСЋ VideoRecord С–Р· HTML-С„РѕСЂРјС‹ С– Р·Р±РµСЂС–РіР°С” РµС‘ С‡РµСЂРµР· VideoRecordService, РїСЂРёРІ'СЏР·СѓСЋС‡Рё РїРѕС‚РѕС‡РЅРѕРіРѕ РєРѕСЂРёСЃС‚СѓРІР°С‡Р°.
+     * @param record РѕР±вЂ™С”РєС‚ VideoRecord РґР»СЏ СЃРѕС…СЂР°РЅРµРЅРёСЏ
+     * @param authentication РґР°РЅС– РїРѕС‚РѕС‡РЅРѕС— Р°РІС‚РµРЅС‚РёС„С–РєР°С†С–С—
+     * @return СЂРµР·СѓР»СЊС‚Р°С‚ СЂРѕР±РѕС‚Рё РјРµС‚РѕРґСѓ (String)
      */
     @PostMapping
-    public String save(@ModelAttribute VideoRecord record) {
+    public String save(@ModelAttribute VideoRecord record, Authentication authentication) {
+        record.setOwnerUsername(authentication.getName());
         service.save(record);
         return "redirect:/records";
     }
 
     /**
-     * Знаходить существующую запис за ID і открывает ту же форму у режиме редактирования.
-     * @param id ідентифікатор об’єкта
-     * @param model Model для передачи даних у Thymeleaf-шаблон
-     * @return результат роботи методу (String)
+     * Р—РЅР°С…РѕРґРёС‚СЊ СЃСѓС‰РµСЃС‚РІСѓСЋС‰СѓСЋ Р·Р°РїРёСЃ Р·Р° ID С– РѕС‚РєСЂС‹РІР°РµС‚ С‚Сѓ Р¶Рµ С„РѕСЂРјСѓ Сѓ СЂРµР¶РёРјРµ СЂРµРґР°РєС‚РёСЂРѕРІР°РЅРёСЏ.
+     * @param id С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ РѕР±вЂ™С”РєС‚Р°
+     * @param authentication РґР°РЅС– РїРѕС‚РѕС‡РЅРѕС— Р°РІС‚РµРЅС‚РёС„С–РєР°С†С–С—
+     * @param model Model РґР»СЏ РїРµСЂРµРґР°С‡Рё РґР°РЅРёС… Сѓ Thymeleaf-С€Р°Р±Р»РѕРЅ
+     * @return СЂРµР·СѓР»СЊС‚Р°С‚ СЂРѕР±РѕС‚Рё РјРµС‚РѕРґСѓ (String)
      */
     @GetMapping("/{id}/edit")
-    public String edit(@PathVariable String id, Model model) {
-        model.addAttribute("record", service.find(id));
+    public String edit(@PathVariable String id, Authentication authentication, Model model) {
+        model.addAttribute("record", service.findForUser(id, authentication));
         return "record-form";
     }
 
     /**
-     * Обновляет лише поля описания существующей запису і зберігає вже наявний список видео, не удаляя связанные VideoFile.
-     * @param id ідентифікатор об’єкта
-     * @param form форма з зміненими даними запису
-     * @return результат роботи методу (String)
+     * РћР±РЅРѕРІР»СЏРµС‚ Р»РёС€Рµ РїРѕР»СЏ РѕРїРёСЃР°РЅРёСЏ СЃСѓС‰РµСЃС‚РІСѓСЋС‰РµР№ Р·Р°РїРёСЃСѓ С– Р·Р±РµСЂС–РіР°С” РІР¶Рµ РЅР°СЏРІРЅРёР№ СЃРїРёСЃРѕРє РІРёРґРµРѕ, РЅРµ СѓРґР°Р»СЏСЏ СЃРІСЏР·Р°РЅРЅС‹Рµ VideoFile.
+     * @param id С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ РѕР±вЂ™С”РєС‚Р°
+     * @param form С„РѕСЂРјР° Р· Р·РјС–РЅРµРЅРёРјРё РґР°РЅРёРјРё Р·Р°РїРёСЃСѓ
+     * @param authentication РґР°РЅС– РїРѕС‚РѕС‡РЅРѕС— Р°РІС‚РµРЅС‚РёС„С–РєР°С†С–С—
+     * @return СЂРµР·СѓР»СЊС‚Р°С‚ СЂРѕР±РѕС‚Рё РјРµС‚РѕРґСѓ (String)
      */
     @PostMapping("/{id}/edit")
-    public String update(@PathVariable String id, @ModelAttribute VideoRecord form) {
-        VideoRecord existing = service.find(id);
+    public String update(@PathVariable String id, @ModelAttribute VideoRecord form, Authentication authentication) {
+        VideoRecord existing = service.findForUser(id, authentication);
 
         existing.setFileProvider(form.getFileProvider());
         existing.setRecordDate(form.getRecordDate());
@@ -129,21 +135,21 @@ public class VideoRecordController {
         existing.setTitle(form.getTitle());
         existing.setDescription(form.getDescription());
 
-        // Existing videos are intentionally preserved.
+        // Existing videos and ownerUsername are intentionally preserved.
         service.save(existing);
         return "redirect:/records/" + id;
     }
 
     /**
-     * Відкриває картку конкретной запису і передає шаблону дані запису і, під час потреби, список робочих зон для администратора.
-     * @param id ідентифікатор об’єкта
-     * @param model Model для передачи даних у Thymeleaf-шаблон
-     * @param authentication дані поточної автентифікації
-     * @return результат роботи методу (String)
+     * Р’С–РґРєСЂРёРІР°С” РєР°СЂС‚РєСѓ РєРѕРЅРєСЂРµС‚РЅРѕР№ Р·Р°РїРёСЃСѓ С– РїРµСЂРµРґР°С” С€Р°Р±Р»РѕРЅСѓ РґР°РЅС– Р·Р°РїРёСЃСѓ С–, РїС–Рґ С‡Р°СЃ РїРѕС‚СЂРµР±Рё, СЃРїРёСЃРѕРє СЂРѕР±РѕС‡РёС… Р·РѕРЅ РґР»СЏ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР°.
+     * @param id С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ РѕР±вЂ™С”РєС‚Р°
+     * @param model Model РґР»СЏ РїРµСЂРµРґР°С‡Рё РґР°РЅРёС… Сѓ Thymeleaf-С€Р°Р±Р»РѕРЅ
+     * @param authentication РґР°РЅС– РїРѕС‚РѕС‡РЅРѕС— Р°РІС‚РµРЅС‚РёС„С–РєР°С†С–С—
+     * @return СЂРµР·СѓР»СЊС‚Р°С‚ СЂРѕР±РѕС‚Рё РјРµС‚РѕРґСѓ (String)
      */
     @GetMapping("/{id}")
     public String details(@PathVariable String id, Model model, Authentication authentication) {
-        model.addAttribute("record", service.find(id));
+        model.addAttribute("record", service.findForUser(id, authentication));
         if (isAdmin(authentication)) {
             model.addAttribute("workAreas", workAreas.findAll());
         }
@@ -151,18 +157,18 @@ public class VideoRecordController {
     }
 
     /**
-     * Принимает один 8-МБ chunk великого відеофайлу, определяет робочу зону поточного користувача і передає chunk у ChunkUploadService. Повертає JSON з номером частини, общим количеством частин і признаком завершения.
-     * @param id ідентифікатор об’єкта
-     * @param uploadId унікальний ідентифікатор поточної chunk-завантаження
-     * @param fileName исходное ім’я загружаемого файлу
-     * @param totalSize повний розмір вихідного файлу у байтах
-     * @param chunkNumber номер поточної частини, починаючи з нуля
-     * @param totalChunks загальна кількість частин
-     * @param chunk поточна частина великого файлу
-     * @param workAreaId ідентифікатор робочої зони користувача
-     * @param authentication дані поточної автентифікації
-     * @return результат роботи методу (Object>)
-     * @throws IOException якщо операція введення-виведення не може быть выполнена
+     * РџСЂРёРЅРёРјР°РµС‚ РѕРґРёРЅ 8-РњР‘ chunk РІРµР»РёРєРѕРіРѕ РІС–РґРµРѕС„Р°Р№Р»Сѓ, РѕРїСЂРµРґРµР»СЏРµС‚ СЂРѕР±РѕС‡Сѓ Р·РѕРЅСѓ РїРѕС‚РѕС‡РЅРѕРіРѕ РєРѕСЂРёСЃС‚СѓРІР°С‡Р° С– РїРµСЂРµРґР°С” chunk Сѓ ChunkUploadService. РџРѕРІРµСЂС‚Р°С” JSON Р· РЅРѕРјРµСЂРѕРј С‡Р°СЃС‚РёРЅРё, РѕР±С‰РёРј РєРѕР»РёС‡РµСЃС‚РІРѕРј С‡Р°СЃС‚РёРЅ С– РїСЂРёР·РЅР°РєРѕРј Р·Р°РІРµСЂС€РµРЅРёСЏ.
+     * @param id С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ РѕР±вЂ™С”РєС‚Р°
+     * @param uploadId СѓРЅС–РєР°Р»СЊРЅРёР№ С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ РїРѕС‚РѕС‡РЅРѕС— chunk-Р·Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ
+     * @param fileName РёСЃС…РѕРґРЅРѕРµ С–РјвЂ™СЏ Р·Р°РіСЂСѓР¶Р°РµРјРѕРіРѕ С„Р°Р№Р»Сѓ
+     * @param totalSize РїРѕРІРЅРёР№ СЂРѕР·РјС–СЂ РІРёС…С–РґРЅРѕРіРѕ С„Р°Р№Р»Сѓ Сѓ Р±Р°Р№С‚Р°С…
+     * @param chunkNumber РЅРѕРјРµСЂ РїРѕС‚РѕС‡РЅРѕС— С‡Р°СЃС‚РёРЅРё, РїРѕС‡РёРЅР°СЋС‡Рё Р· РЅСѓР»СЏ
+     * @param totalChunks Р·Р°РіР°Р»СЊРЅР° РєС–Р»СЊРєС–СЃС‚СЊ С‡Р°СЃС‚РёРЅ
+     * @param chunk РїРѕС‚РѕС‡РЅР° С‡Р°СЃС‚РёРЅР° РІРµР»РёРєРѕРіРѕ С„Р°Р№Р»Сѓ
+     * @param workAreaId С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ СЂРѕР±РѕС‡РѕС— Р·РѕРЅРё РєРѕСЂРёСЃС‚СѓРІР°С‡Р°
+     * @param authentication РґР°РЅС– РїРѕС‚РѕС‡РЅРѕС— Р°РІС‚РµРЅС‚РёС„С–РєР°С†С–С—
+     * @return СЂРµР·СѓР»СЊС‚Р°С‚ СЂРѕР±РѕС‚Рё РјРµС‚РѕРґСѓ (Object>)
+     * @throws IOException СЏРєС‰Рѕ РѕРїРµСЂР°С†С–СЏ РІРІРµРґРµРЅРЅСЏ-РІРёРІРµРґРµРЅРЅСЏ РЅРµ РјРѕР¶Рµ Р±С‹С‚СЊ РІС‹РїРѕР»РЅРµРЅР°
      */
     @PostMapping("/{id}/videos/chunk")
     @ResponseBody
@@ -177,6 +183,8 @@ public class VideoRecordController {
             @RequestParam(required = false) String workAreaId,
             Authentication authentication) throws IOException {
 
+        service.findForUser(id, authentication);
+
         WorkArea workArea = resolveUploadWorkArea(authentication, workAreaId);
 
         boolean completed = chunkUploadService.writeChunk(
@@ -189,13 +197,13 @@ public class VideoRecordController {
     }
 
     /**
-     * Принимает один або несколько обычных MultipartFile, определяет робочу зону і передає файлы у VideoRecordService для фізичного сохранения і добавления метаданных у запис.
-     * @param id ідентифікатор об’єкта
-     * @param files масив завантажуваних відеофайлів
-     * @param workAreaId ідентифікатор робочої зони користувача
-     * @param authentication дані поточної автентифікації
-     * @return результат роботи методу (String)
-     * @throws IOException якщо операція введення-виведення не може быть выполнена
+     * РџСЂРёРЅРёРјР°РµС‚ РѕРґРёРЅ Р°Р±Рѕ РЅРµСЃРєРѕР»СЊРєРѕ РѕР±С‹С‡РЅС‹С… MultipartFile, РѕРїСЂРµРґРµР»СЏРµС‚ СЂРѕР±РѕС‡Сѓ Р·РѕРЅСѓ С– РїРµСЂРµРґР°С” С„Р°Р№Р»С‹ Сѓ VideoRecordService РґР»СЏ С„С–Р·РёС‡РЅРѕРіРѕ СЃРѕС…СЂР°РЅРµРЅРёСЏ С– РґРѕР±Р°РІР»РµРЅРёСЏ РјРµС‚Р°РґР°РЅРЅС‹С… Сѓ Р·Р°РїРёСЃ.
+     * @param id С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ РѕР±вЂ™С”РєС‚Р°
+     * @param files РјР°СЃРёРІ Р·Р°РІР°РЅС‚Р°Р¶СѓРІР°РЅРёС… РІС–РґРµРѕС„Р°Р№Р»С–РІ
+     * @param workAreaId С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ СЂРѕР±РѕС‡РѕС— Р·РѕРЅРё РєРѕСЂРёСЃС‚СѓРІР°С‡Р°
+     * @param authentication РґР°РЅС– РїРѕС‚РѕС‡РЅРѕС— Р°РІС‚РµРЅС‚РёС„С–РєР°С†С–С—
+     * @return СЂРµР·СѓР»СЊС‚Р°С‚ СЂРѕР±РѕС‚Рё РјРµС‚РѕРґСѓ (String)
+     * @throws IOException СЏРєС‰Рѕ РѕРїРµСЂР°С†С–СЏ РІРІРµРґРµРЅРЅСЏ-РІРёРІРµРґРµРЅРЅСЏ РЅРµ РјРѕР¶Рµ Р±С‹С‚СЊ РІС‹РїРѕР»РЅРµРЅР°
      */
     @PostMapping("/{id}/videos")
     public String upload(@PathVariable String id,
@@ -203,21 +211,24 @@ public class VideoRecordController {
                          @RequestParam(required = false) String workAreaId,
                          Authentication authentication) throws IOException {
         WorkArea workArea = resolveUploadWorkArea(authentication, workAreaId);
-        service.addVideos(id, files, workArea);
+        service.addVideos(id, files, workArea, authentication);
         return "redirect:/records/" + id;
     }
 
     /**
-     * Знаходить VideoFile, визначає його фізичний шлях і передає файл браузеру як вкладення для завантаження з исходным именем файлу.
-     * @param recordId ідентифікатор запису VideoRecord
-     * @param videoId ідентифікатор VideoFile всередині запису
-     * @return результат роботи методу (ResponseEntity<InputStreamResource>)
-     * @throws IOException якщо операція введення-виведення не може быть выполнена
+     * Р—РЅР°С…РѕРґРёС‚СЊ VideoFile, РІРёР·РЅР°С‡Р°С” Р№РѕРіРѕ С„С–Р·РёС‡РЅРёР№ С€Р»СЏС… С– РїРµСЂРµРґР°С” С„Р°Р№Р» Р±СЂР°СѓР·РµСЂСѓ СЏРє РІРєР»Р°РґРµРЅРЅСЏ РґР»СЏ Р·Р°РІР°РЅС‚Р°Р¶РµРЅРЅСЏ Р· РёСЃС…РѕРґРЅС‹Рј РёРјРµРЅРµРј С„Р°Р№Р»Сѓ.
+     * @param recordId С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ Р·Р°РїРёСЃСѓ VideoRecord
+     * @param videoId С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ VideoFile РІСЃРµСЂРµРґРёРЅС– Р·Р°РїРёСЃСѓ
+     * @param authentication РґР°РЅС– РїРѕС‚РѕС‡РЅРѕС— Р°РІС‚РµРЅС‚РёС„С–РєР°С†С–С—
+     * @return СЂРµР·СѓР»СЊС‚Р°С‚ СЂРѕР±РѕС‚Рё РјРµС‚РѕРґСѓ (ResponseEntity<InputStreamResource>)
+     * @throws IOException СЏРєС‰Рѕ РѕРїРµСЂР°С†С–СЏ РІРІРµРґРµРЅРЅСЏ-РІРёРІРµРґРµРЅРЅСЏ РЅРµ РјРѕР¶Рµ Р±С‹С‚СЊ РІС‹РїРѕР»РЅРµРЅР°
      */
     @GetMapping("/{recordId}/videos/{videoId}/download")
     public ResponseEntity<InputStreamResource> download(
-            @PathVariable String recordId, @PathVariable String videoId) throws IOException {
-        VideoFile video = service.findVideo(recordId, videoId);
+            @PathVariable String recordId,
+            @PathVariable String videoId,
+            Authentication authentication) throws IOException {
+        VideoFile video = service.findVideoForUser(recordId, videoId, authentication);
         Path path = storage.resolve(video);
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_OCTET_STREAM)
@@ -230,16 +241,19 @@ public class VideoRecordController {
     }
 
     /**
-     * Знаходить VideoFile і отдаёт его вміст для перегляду. Визначає MIME-тип за исходному имени файлу.
-     * @param recordId ідентифікатор запису VideoRecord
-     * @param videoId ідентифікатор VideoFile всередині запису
-     * @return результат роботи методу (ResponseEntity<InputStreamResource>)
-     * @throws IOException якщо операція введення-виведення не може быть выполнена
+     * Р—РЅР°С…РѕРґРёС‚СЊ VideoFile С– РѕС‚РґР°С‘С‚ РµРіРѕ РІРјС–СЃС‚ РґР»СЏ РїРµСЂРµРіР»СЏРґСѓ. Р’РёР·РЅР°С‡Р°С” MIME-С‚РёРї Р·Р° РёСЃС…РѕРґРЅРѕРјСѓ РёРјРµРЅРё С„Р°Р№Р»Сѓ.
+     * @param recordId С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ Р·Р°РїРёСЃСѓ VideoRecord
+     * @param videoId С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ VideoFile РІСЃРµСЂРµРґРёРЅС– Р·Р°РїРёСЃСѓ
+     * @param authentication РґР°РЅС– РїРѕС‚РѕС‡РЅРѕС— Р°РІС‚РµРЅС‚РёС„С–РєР°С†С–С—
+     * @return СЂРµР·СѓР»СЊС‚Р°С‚ СЂРѕР±РѕС‚Рё РјРµС‚РѕРґСѓ (ResponseEntity<InputStreamResource>)
+     * @throws IOException СЏРєС‰Рѕ РѕРїРµСЂР°С†С–СЏ РІРІРµРґРµРЅРЅСЏ-РІРёРІРµРґРµРЅРЅСЏ РЅРµ РјРѕР¶Рµ Р±С‹С‚СЊ РІС‹РїРѕР»РЅРµРЅР°
      */
     @GetMapping("/{recordId}/videos/{videoId}/play")
     public ResponseEntity<InputStreamResource> play(
-            @PathVariable String recordId, @PathVariable String videoId) throws IOException {
-        VideoFile video = service.findVideo(recordId, videoId);
+            @PathVariable String recordId,
+            @PathVariable String videoId,
+            Authentication authentication) throws IOException {
+        VideoFile video = service.findVideoForUser(recordId, videoId, authentication);
         Path path = storage.resolve(video);
 
         MediaType type = MediaTypeFactory.getMediaType(video.getOriginalName())
@@ -251,7 +265,7 @@ public class VideoRecordController {
                 .body(new InputStreamResource(Files.newInputStream(path)));
     }
 
-    /** Только ADMIN: дополнительно защищено SecurityConfig. */
+    /** РўРѕР»СЊРєРѕ ADMIN: РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕ Р·Р°С‰РёС‰РµРЅРѕ SecurityConfig. */
     @PostMapping("/{recordId}/videos/{videoId}/delete")
     public String deleteVideo(@PathVariable String recordId, @PathVariable String videoId)
             throws IOException {
@@ -259,7 +273,7 @@ public class VideoRecordController {
         return "redirect:/records/" + recordId;
     }
 
-    /** Только ADMIN, потому что видалення запису також видаляє ее физические відеофайли. */
+    /** РўРѕР»СЊРєРѕ ADMIN, РїРѕС‚РѕРјСѓ С‡С‚Рѕ РІРёРґР°Р»РµРЅРЅСЏ Р·Р°РїРёСЃСѓ С‚Р°РєРѕР¶ РІРёРґР°Р»СЏС” РµРµ С„РёР·РёС‡РµСЃРєРёРµ РІС–РґРµРѕС„Р°Р№Р»Рё. */
     @PostMapping("/{id}/delete")
     public String deleteRecord(@PathVariable String id) throws IOException {
         service.deleteRecord(id);
@@ -267,15 +281,15 @@ public class VideoRecordController {
     }
 
     /**
-     * Визначає робочу зону, у которую разрешено записывать файл. ADMIN може выбрать робочу зону із формы, обычный USER отримує её із собственного профиля. Перевіряє существование зони і наявність patch.
-     * @param authentication дані поточної автентифікації
-     * @param requestedWorkAreaId ідентифікатор робочої зони, вибраної администратором
-     * @return результат роботи методу (WorkArea)
+     * Р’РёР·РЅР°С‡Р°С” СЂРѕР±РѕС‡Сѓ Р·РѕРЅСѓ, Сѓ РєРѕС‚РѕСЂСѓСЋ СЂР°Р·СЂРµС€РµРЅРѕ Р·Р°РїРёСЃС‹РІР°С‚СЊ С„Р°Р№Р». ADMIN РјРѕР¶Рµ РІС‹Р±СЂР°С‚СЊ СЂРѕР±РѕС‡Сѓ Р·РѕРЅСѓ С–Р· С„РѕСЂРјС‹, РѕР±С‹С‡РЅС‹Р№ USER РѕС‚СЂРёРјСѓС” РµС‘ С–Р· СЃРѕР±СЃС‚РІРµРЅРЅРѕРіРѕ РїСЂРѕС„РёР»СЏ. РџРµСЂРµРІС–СЂСЏС” СЃСѓС‰РµСЃС‚РІРѕРІР°РЅРёРµ Р·РѕРЅРё С– РЅР°СЏРІРЅС–СЃС‚СЊ patch.
+     * @param authentication РґР°РЅС– РїРѕС‚РѕС‡РЅРѕС— Р°РІС‚РµРЅС‚РёС„С–РєР°С†С–С—
+     * @param requestedWorkAreaId С–РґРµРЅС‚РёС„С–РєР°С‚РѕСЂ СЂРѕР±РѕС‡РѕС— Р·РѕРЅРё, РІРёР±СЂР°РЅРѕС— Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂРѕРј
+     * @return СЂРµР·СѓР»СЊС‚Р°С‚ СЂРѕР±РѕС‚Рё РјРµС‚РѕРґСѓ (WorkArea)
      */
     private WorkArea resolveUploadWorkArea(Authentication authentication, String requestedWorkAreaId) {
         AppUser user = users.findByUsername(authentication.getName())
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.FORBIDDEN, "Пользователь не найден"));
+                        HttpStatus.FORBIDDEN, "РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ РЅРµ РЅР°Р№РґРµРЅ"));
 
         boolean admin = "ADMIN".equalsIgnoreCase(user.getRole());
         String effectiveId = admin ? requestedWorkAreaId : user.getWorkAreaId();
@@ -284,27 +298,27 @@ public class VideoRecordController {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
                     admin
-                            ? "Администратор должен выбрать район работы для загрузки видео"
-                            : "Для пользователя не назначен район работы");
+                            ? "РђРґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ РґРѕР»Р¶РµРЅ РІС‹Р±СЂР°С‚СЊ СЂР°Р№РѕРЅ СЂР°Р±РѕС‚С‹ РґР»СЏ Р·Р°РіСЂСѓР·РєРё РІРёРґРµРѕ"
+                            : "Р”Р»СЏ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ РЅРµ РЅР°Р·РЅР°С‡РµРЅ СЂР°Р№РѕРЅ СЂР°Р±РѕС‚С‹");
         }
 
         WorkArea workArea = workAreas.findById(effectiveId)
                 .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.BAD_REQUEST, "Район работы не найден"));
+                        HttpStatus.BAD_REQUEST, "Р Р°Р№РѕРЅ СЂР°Р±РѕС‚С‹ РЅРµ РЅР°Р№РґРµРЅ"));
 
         if (workArea.getPatch() == null || workArea.getPatch().isBlank()) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Для района '" + workArea.getName() + "' не задан patch");
+                    "Р”Р»СЏ СЂР°Р№РѕРЅР° '" + workArea.getName() + "' РЅРµ Р·Р°РґР°РЅ patch");
         }
 
         return workArea;
     }
 
     /**
-     * Перевіряє наявність у Authentication роли ROLE_ADMIN.
-     * @param authentication дані поточної автентифікації
-     * @return результат роботи методу (boolean)
+     * РџРµСЂРµРІС–СЂСЏС” РЅР°СЏРІРЅС–СЃС‚СЊ Сѓ Authentication СЂРѕР»Рё ROLE_ADMIN.
+     * @param authentication РґР°РЅС– РїРѕС‚РѕС‡РЅРѕС— Р°РІС‚РµРЅС‚РёС„С–РєР°С†С–С—
+     * @return СЂРµР·СѓР»СЊС‚Р°С‚ СЂРѕР±РѕС‚Рё РјРµС‚РѕРґСѓ (boolean)
      */
     private boolean isAdmin(Authentication authentication) {
         return authentication != null
