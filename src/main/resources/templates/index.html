@@ -4,7 +4,7 @@
 <body>
 <nav><b>Відеоархів</b><a href="/records">Записи</a><a th:if="${isAdmin}" href="/users">Користувачі</a><a href="/change-password">Змініть пароль</a>
 <form method="post" action="/logout">
-<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button>Выйти</button></form></nav>
+<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button>Вихід</button></form></nav>
 <div class="box wide">
 <h1>Відеоархів</h1>
 <p>Зберігання метаданих: MongoDB. Відео: окремий диск.</p>

@@ -91,7 +91,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     button.addEventListener('click', async function () {
 
-        console.log('Кнопка загрузки нажата');
+        console.log('Кнопка завантаження натиснута');
 
         const recordId = getRecordId();
 
@@ -168,7 +168,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
         console.log(
-            'CSRF token найден:',
+            'CSRF token знайдено:',
             !!csrfToken
         );
 
@@ -209,9 +209,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
                 console.log(
-                    'Начинаем загрузку файла:',
+                    'Починаємо завантаження файла:',
                     file.name,
-                    'размер:',
+                    'размір:',
                     file.size
                 );
 

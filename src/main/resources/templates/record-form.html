@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="UTF-8"><title th:text="${record.id == null ? 'Новая запись' : 'Редактирование записи'}"></title><link rel="stylesheet" href="/css/style.css"></head>
+<head><meta charset="UTF-8"><title th:text="${record.id == null ? 'Новий запис' : 'Редагування запису'}"></title><link rel="stylesheet" href="/css/style.css"></head>
 <body>
 <nav>
     <b>Відеоархів</b>
@@ -8,7 +8,7 @@
     <a href="/change-password">Сменить пароль</a>
 </nav>
 <div class="box wide">
-<h1 th:text="${record.id == null ? 'Новий запс' : 'Редагування запису'}"></h1>
+<h1 th:text="${record.id == null ? 'Новий запис' : 'Редагування запису'}"></h1>
 
 <form th:if="${record.id == null}" method="post" action="/records">
 <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
