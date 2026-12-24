@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"
+<html lang="uk"
       xmlns:th="http://www.thymeleaf.org">
 
 <head>
@@ -77,15 +77,15 @@
 
 <body>
 
-<h1>Рабочие области</h1>
+<h1>Робочі області</h1>
 
 <div class="top">
     <a class="button" href="/work-areas/new">
-        Добавить рабочую область
+        Додати робочю зону
     </a>
 
     <a class="button" href="/users">
-        Пользователи
+        Користувачі
     </a>
 </div>
 
@@ -93,9 +93,9 @@
 
     <thead>
     <tr>
-        <th>Рабочая область</th>
-        <th>Patch — путь к видеофайлам</th>
-        <th>Действия</th>
+        <th>Робоча область</th>
+        <th>Patch — шлях до відіофайлам</th>
+        <th>Дія</th>
     </tr>
     </thead>
 
@@ -116,7 +116,7 @@
 
             <span th:if="${area.patch == null or area.patch.isBlank()}"
                   class="empty">
-                Путь не задан
+                Шлях не задан
             </span>
 
         </td>
@@ -131,7 +131,7 @@
             <form th:action="@{/work-areas/{id}/delete(id=${area.id})}"
                   method="post"
                   style="display:inline;"
-                  onsubmit="return confirm('Удалить эту рабочую область?');">
+                  onsubmit="return confirm('Видалити цю робочу зону ?');">
 
                 <button type="submit" class="delete">
                     Удалить
@@ -145,7 +145,7 @@
 
     <tr th:if="${#lists.isEmpty(workAreas)}">
         <td colspan="3" class="empty">
-            Рабочие области отсутствуют.
+            Робочі зони відсутні.
         </td>
     </tr>
 
